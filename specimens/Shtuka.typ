@@ -128,9 +128,75 @@ The real errors are $plus.minus (theta_p-d)$ and the arguments lie in $(-pi,pi]$
   norm(B_p-A) <= abs(theta_p-d) + pi/L_p arrow.r 0. $]
 #v(1fr)
 #pen[Glue the rays.] Use $B_p=A$ at omitted primes. On the trivial bundle
-put $H=A$ at $o$ and on the real branch. On each finite branch set
+put $H=A$ at $o$ and on the real branch. For $0 < t < infinity$ on a prime ray, set
 #eq(14.5pt,col:blue)[$ H(abs(dot.op)_p^t)= A+min(t,1)(B_p-A), quad H(z_p)=B_p. $]
 On each ray $H -> A$ as $t -> 0$. The bound $norm(H-A) <= norm(B_p-A)$ holds on the entire branch, so $H$ is continuous at $o$. Put
 #eq(14pt,col:purple)[$ P(u,y)=exp lr((integral_0^u H(T_s y) dif s)). $]
 This varies continuously. Diagonal matrices commute, so splitting the integral gives the transport law. The fixed points give the prescribed data.
 #closing[#cite(report)[G6, §1]  /  With $A=0$, a speed of $pi slash log p$ buys the whole half-turn to $-I$.]
+
+#pagebreak()
+#heading("05", [Application  /  G6 §4], "Selberg takes attendance")
+#set text(size:12.1pt)
+Fix a weight-zero Hecke–Maass cusp form of congruence level, with
+Laplace eigenvalue #box[$lambda_infinity = 1/4 - nu^2$]. Let $Pi$ be its representation after removing the common unitary norm twist.
+At good primes use normalised Satake roots #box[$alpha_p,beta_p$] with #box[$abs(alpha_p beta_p)=1$].
+All sums below run over good primes.
+#v(1fr)
+#pen[The analytic input.] Put $a_p=alpha_p+beta_p$. The Rankin–Selberg series for $Pi times tilde(Pi)$ has coefficient #box[$abs(a_p)^2$] at $p$. Absolute convergence gives
+#eq(16pt,col:blue)[$ sum_p abs(a_p)^2 p^(-1-delta) < infinity quad (delta > 0). $]
+For $epsilon > 0$ put $E_epsilon = {p : theta_p >= epsilon}$. On this set,
+$abs(a_p) >= p^epsilon - p^(-epsilon) >= p^epsilon slash 2$ for large $p$.
+Taking $delta=epsilon$ gives the comparison
+#eq(16pt,col:green)[$ p^(-1+epsilon) <= 4 abs(a_p)^2 p^(-1-epsilon) quad arrow.r.double quad sum_(p in E_epsilon) p^(-1+epsilon) < infinity. $]
+Since $sum_p 1/p$ diverges, every $E_epsilon$ misses infinitely many good primes.
+Hence #box[$liminf_(p -> infinity) theta_p=0$]. On the ordinary star this gives
+#eq(15pt,col:purple)[$ "Interpolation" arrow.l.r.double.long Re nu=0 quad "and" quad theta_p -> 0. $]
+#closing[#cite("https://arxiv.org/pdf/1906.07717#page=5")[Thorner and Zaman, §§2.1–2.2, (2.6)–(2.7)]  /  #cite(report)[G6, §4, equations (5)–(7)]]
+
+#pagebreak()
+#heading("06", [The comparison  /  G6 §4.1], "Which primes can skip class?")
+#pen[Change one rule.] At $o$ allow a neighbourhood to contain only a tail
+towards $o$ on branches in an exceptional set $E$. Include every other prime
+branch in full, and a tail on the real branch. The allowed sets form a
+proper ideal $cal(I)$ containing the finite sets. They are closed under
+subsets and finite unions. Each neighbourhood gets its own $E$.
+#v(1fr)
+Time one still gives necessity. For sufficiency, use the same logarithms.
+Outside an exceptional set, both terms in the norm bound are small.
+On each exceptional ray choose a tail where $H$ is close enough to $A$.
+These tails are forward invariant. Hence
+#eq(15pt,col:blue)[$ "Interpolation" arrow.l.r.double.long
+  {p : abs(theta_p-d) >= epsilon} in cal(I) quad "for every" epsilon > 0. $]
+#v(1fr)
+Take $cal(I)$ to consist of sets with $sum_(p in E) 1/p < infinity$.
+Every $E_epsilon$ from the previous page qualifies. Thus $theta_p$ tends to
+zero in this sense. This limit is unique since two exceptional sets cannot
+cover all good primes. For our eigensystem, on this finer star,
+#align(center,box(fill:rgb("fff0a7"),inset:(x:9pt,y:7pt),radius:3pt)[
+  #text(size:15pt)[$ "Interpolation" arrow.l.r.double.long Re nu=0 arrow.l.r.double.long lambda_infinity >= 1/4. $]
+])
+#closing[#cite(report)[G6, §4.1, equation (8)]  /  To prove Selberg this way, one still has to construct the object.]
+
+#pagebreak()
+#heading("07", [Extra credit  /  G6 §4.1], "How small can the list be?")
+#pen[Sharpness.] Among the rules on page 6, the smallest ideal that makes
+interpolation equivalent to $d=0$ for *all numerical data* satisfying
+$abs(alpha_p beta_p)=1$ and the prime sum on page 5 is
+#eq(16pt,col:blue)[$ cal(I)_* = lr({ E : sum_(p in E) p^(-1+eta) < infinity
+   " for some " eta > 0 }). $]
+It works. Take the smaller $eta$ for a union of two sets. Divergence of
+$sum_p 1/p$ makes the ideal proper, and every $E_epsilon$ belongs to it.
+#v(1fr)
+#pen[Why every such rule needs it.] Pick $E in cal(I)_*$ with witness $eta$.
+Set $nu=0$, choose #box[$0 < 2 c < eta$], and prescribe
+#eq(15pt,col:purple)[$ (alpha_p,beta_p)=cases(
+  (p^c,p^(-c)) & "if" p in E,
+  (i,-i) & "otherwise."
+) $]
+Off $E$ the trace vanishes. On $E$, its square modulus is at most $4p^(2c)$.
+As $2c < eta$, the prime sum converges for every $delta>0$. Yet $theta_p$ is exactly $c$ on
+$E$ and zero elsewhere. Choosing $epsilon=c slash 2$ forces the rule to admit $E$.
+#v(1fr)
+#sticker(rot:-1deg)[These are numerical data. No cusp form was forged for this exercise.]
+#closing[#cite(repo+"README.md")[Source and status]  /  Model-generated, unrefereed notes.  #cite(report)[G6, §4.1, equation (9)]]
