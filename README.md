@@ -1,16 +1,55 @@
 # Comic Sans Math
 
-An independent round-marker math font for Typst, LuaLaTeX and XeLaTeX. The regular OTF contains two moods. Stylistic set 4 puts hearts over *i* and *j*, a smile in zero and two faces inside infinity.
+An OpenType math font for **Typst, LuaLaTeX and XeLaTeX**. It has 7,444 glyphs. To test the minus sign, we gave one to every prime.
 
-[Download the complete project](https://github.com/tobiasosborne/comic-sans-math/archive/refs/heads/main.zip) · [Get the OTF](https://raw.githubusercontent.com/tobiasosborne/comic-sans-math/main/fonts/ComicSansMath-Regular.otf) · [Read the six-page notebook](proofs/Comic-Sans-Math.pdf)
+[Download the font](https://raw.githubusercontent.com/tobiasosborne/comic-sans-math/main/fonts/ComicSansMath-Regular.otf) · [Get the complete project](https://github.com/tobiasosborne/comic-sans-math/archive/refs/heads/main.zip) · [Read the proof](proofs/Shtuka.pdf) · [Browse the font specimen](proofs/Comic-Sans-Math.pdf)
 
-![Comic Sans Math on ruled paper with a Gaussian integral, smiling zeros, heart dots and Euler’s identity](proofs/Comic-Sans-Math.png)
+## Which primes can skip class?
 
-All main letters, Greek, script sizes, cursive, outlined alphabets, everyday signs and stretch assemblies come from pen drawings. This companion works without Comic Sans MS. No Microsoft font files or outlines are included.
+Imagine a star with a branch for every prime. Put a clock at the tip of each branch. The clock at *p* rings at time log *p*. When it rings, a pair of complex coordinates either stays put or changes sign.
 
-[Inspect the curves at 4×](proofs/Loupe.html) or browse the [24-page symbol index](proofs/Symbol-index.pdf). Compare the same typesetting in [LuaLaTeX](proofs/LuaLaTeX.pdf) and [XeLaTeX](proofs/XeLaTeX.pdf).
+The primes may decide independently. Even if infinitely many of them choose each sign, can all those clocks belong to one continuous system whose centre stands still?
 
-[**Open the outline microscope**](proofs/Microscope.html) in a browser after extracting the project. Select a glyph, enable Nodes to inspect the Bézier handles, then drag with Ruler on to measure ink or space. Other forms includes large variants, parts and scripts where available.
+This is a test from the [Absolute Shtuka Gauntlet](https://github.com/tobiasosborne/absolute-shtuka-gauntlet). Start with its [working definition G0.6](https://github.com/tobiasosborne/absolute-shtuka-gauntlet/blob/072c6d5fe1b45ef032308c5cb1b3fab1833ee1d6/gauntlet/DEFINITION.md), then keep just the flow and the bundle on the coarse star. Here are the first two pages, set entirely in Comic Sans Math.
+
+![Working definition G0.6. A bundle on the proposed S × W is equivariant for rescaling norms, with zeros and poles allowed along finitely many legs. At one prime the return obeys a lattice bound and crystal descent. A diagram shows the coarse star.](proofs/Shtuka-1.png)
+
+![Rank-two criterion at fixed ends. For semisimple returns with determinant of modulus one and central generator diag(ν, −ν), a continuous interpolation exists exactly when the logarithm of the larger eigenvalue modulus divided by log p tends to the absolute value of the real part of ν.](proofs/Shtuka-2.png)
+
+**Yes.** A prime that wants a minus sign just turns through half a circle. It has log *p* units of time, so it only needs angular speed π/log *p*. As the primes get larger, that speed tends to zero. At any fixed time the large primes look increasingly well behaved. By the time their own bells ring, the entire class can be facing backwards.
+
+**Now try the same trick with growth.** Ask infinitely many primes to stretch one coordinate by *p* and shrink the other by 1/*p*. Their growth exponent is 1. The stationary centre has exponent 0. No choice of phases can rescue that report card.
+
+### Where Selberg enters
+
+The [seven-page note](proofs/Shtuka.pdf) proves the criterion in both directions. The useful trick on page 3 is to read **every clock at time one**. Pages 5–7 apply it to a weight-zero Hecke–Maass cusp form and ask exactly which sets of primes can be excused.
+
+| What a neighbourhood of the centre must contain | When the prescribed data can be interpolated |
+| --- | --- |
+| All but finitely many prime branches in full | Selberg’s bound for this eigensystem **and** growth exponents tending to zero along all good primes |
+| All branches in full except for a set whose prime reciprocals have finite sum, with a tail towards the centre on every excused branch | Selberg’s bound for this eigensystem |
+
+The last page gives the smallest exception rule justified by the numerical prime estimate alone. It also explains why the counterexample there comes with no actual cusp form attached.
+
+**Research status.** The gauntlet’s [G6 report, §§1 and 4](https://github.com/tobiasosborne/absolute-shtuka-gauntlet/blob/072c6d5fe1b45ef032308c5cb1b3fab1833ee1d6/gauntlet/G6.md) is model-generated and unrefereed. This exposition specialises its comparison to fixed endpoints and uses [Rankin–Selberg absolute convergence](https://arxiv.org/pdf/1906.07717#page=5). A proof of Selberg by this route would still have to construct the required object independently of the bound.
+
+[Read the Typst source](specimens/Shtuka.typ) or reproduce the note from the project root.
+
+~~~sh
+typst compile --root . --font-path fonts specimens/Shtuka.typ shtuka.pdf
+~~~
+
+## Back to the stationery cupboard
+
+The proof uses the regular mathematical alphabet. Turn on stylistic set 4 for heart dots on *i* and *j*, a smiling zero and two faces inside infinity. The zero still has the same advance. We have standards.
+
+![The optional fourth stylistic set on a Gaussian integral, an exponential series and Euler’s identity](proofs/Comic-Sans-Math.png)
+
+The Latin and Greek variables, script sizes, cursive, double-struck alphabet, everyday signs and stretch assemblies come from pen drawings. The font works without Comic Sans MS.
+
+[Inspect the curves at 4×](proofs/Loupe.html) · [Browse the 24-page symbol index](proofs/Symbol-index.pdf) · [LuaLaTeX proof](proofs/LuaLaTeX.pdf) · [XeLaTeX proof](proofs/XeLaTeX.pdf)
+
+Open the [outline microscope](proofs/Microscope.html) in a browser after extracting the project. Select a glyph, enable **Nodes** to inspect the Bézier handles, then drag with **Ruler** to measure ink or space. **Other forms** includes larger variants, scripts and assembly pieces.
 
 ## Use it
 
