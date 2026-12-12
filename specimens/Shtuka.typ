@@ -94,3 +94,43 @@ Only finitely many primes may be left unspecified.
 $-I$ independently. Every choice passes. Continuity detects growth,
 yet even infinitely many unruly minus signs get full marks.
 #closing[#cite(report)[G6, §1]  /  Fixed ends, rank two. The test decides existence for return classes up to conjugacy.]
+
+#pagebreak()
+#heading("03", [Proof  /  Necessity], "One clock for every prime")
+#pen[The trap.] The points $z_p$ converge to $o$, but the times $L_p=log p$
+grow without bound. Continuity alone cannot compare the transports at
+those moving times. Instead, read every clock at time one.
+#v(1fr)
+Let $rho$ denote spectral radius. At any fixed point $y$, put $C(t)=P(t,y)$.
+The transport law gives a semigroup. For integers $m >= 0$ and $n >= 1$,
+#eq(16pt,col:blue)[$ C(m slash n)^n = C(1)^m quad arrow.r.double quad
+  rho(C(m slash n)) = rho(C(1))^(m slash n). $]
+The equality on the right extends to every real $t >= 0$ by continuity.
+Apply this at the fixed point $z_p$ and time $L_p$. The return has spectral radius $max(abs(alpha_p),abs(beta_p))$, so
+#v(.6fr)
+#eq(17pt,col:green)[$ theta_p = (log rho(R_p))/L_p = log rho(P(1,z_p)). $]
+#v(.6fr)
+In a local frame near $o$, the time-one matrices converge. Their spectral
+radii converge too, independently of the choice of frame. Thus
+#eq(17pt,col:purple)[$ theta_p arrow.r log rho(P(1,o)) = log rho(e^A) = abs(Re nu). $]
+#closing[#cite(report)[G6, §1]  /  This short proof uses fixed endpoints. It need not work on a moving end circle.]
+
+#pagebreak()
+#heading("04", [Proof  /  Sufficiency], "Where the phases went")
+#set text(size: 11.8pt)
+#set par(leading: 4.5pt)
+Let $theta_p -> d$. Order the entries $a_j$ of $A$ by decreasing real part,
+the roots $mu_(p,j)$ by decreasing modulus. With the principal log, set
+#eq(15pt,col:blue)[$ b_(p,j) = a_j + frac(op("Log")(mu_(p,j) e^(-L_p a_j)), L_p),
+ quad B_p = op("diag")(b_(p,1), b_(p,2)). $]
+The real errors are $plus.minus (theta_p-d)$ and the arguments lie in $(-pi,pi]$. Thus
+#eq(15pt,col:green)[$ e^(L_p B_p) tilde.op R_p, quad
+  norm(B_p-A) <= abs(theta_p-d) + pi/L_p arrow.r 0. $]
+#v(1fr)
+#pen[Glue the rays.] Use $B_p=A$ at omitted primes. On the trivial bundle
+put $H=A$ at $o$ and on the real branch. On each finite branch set
+#eq(14.5pt,col:blue)[$ H(abs(dot.op)_p^t)= A+min(t,1)(B_p-A), quad H(z_p)=B_p. $]
+On each ray $H -> A$ as $t -> 0$. The bound $norm(H-A) <= norm(B_p-A)$ holds on the entire branch, so $H$ is continuous at $o$. Put
+#eq(14pt,col:purple)[$ P(u,y)=exp lr((integral_0^u H(T_s y) dif s)). $]
+This varies continuously. Diagonal matrices commute, so splitting the integral gives the transport law. The fixed points give the prescribed data.
+#closing[#cite(report)[G6, §1]  /  With $A=0$, a speed of $pi slash log p$ buys the whole half-turn to $-I$.]
