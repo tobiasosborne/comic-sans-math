@@ -1,0 +1,18 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=155mm,paperheight=102mm,margin=14mm]{geometry}
+\usepackage{comicsans-ams}
+\setmainfont{ComicSansMath-Regular.otf}[Path=fonts/]
+\setmathfont{ComicSansMath-Regular.otf}[Path=fonts/]
+\setmathfont{ComicSansMath-Regular.otf}[Path=fonts/,version=party,StylisticSet=4]
+\pagestyle{empty}
+\begin{document}
+\noindent Take a number. Any number. Call it \(x\).
+\[
+ e^x = \sum_{k=0}^{\infty} \frac{x^k}{k!}=1+x+\frac{x^2}{2}+\frac{x^3}{6}+\cdots
+\]
+\mathversion{party}
+\noindent If \(x=i\pi\), the whole thing adds up to \(-1\).
+\[
+ e^{i\pi}+1=0
+\]
+\end{document}

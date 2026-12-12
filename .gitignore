@@ -1,0 +1,10 @@
+work/
+.venv/
+__pycache__/
+*.pyc
+*.zip
+.ruff_cache/
+Comic-Sans-Math.tmp
+/start.pdf
+/start.log
+/start.aux

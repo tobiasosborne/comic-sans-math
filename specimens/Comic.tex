@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=178mm,paperheight=238mm,margin=16mm]{geometry}
+\usepackage{comicsans-ams,iftex,xcolor}
+\setmainfont{ComicSansMath-Regular.otf}[Path=fonts/]
+\setmathfont{ComicSansMath-Regular.otf}[Path=fonts/]
+\setmathfont{ComicSansMath-Regular.otf}[Path=fonts/,range={scr,bfscr},StylisticSet=1]
+\setmathfont{ComicSansMath-Regular.otf}[Path=fonts/,version=party,StylisticSet=4]
+\definecolor{blue}{HTML}{194DDD}
+\definecolor{green}{HTML}{007C66}
+\definecolor{ink}{HTML}{191950}
+\definecolor{pink}{HTML}{CD1760}
+\definecolor{yellow}{HTML}{FFE466}
+\definecolor{paper}{HTML}{FFFEFA}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\engine}{\ifLuaTeX LuaLaTeX\else XeLaTeX\fi}
+\newcommand{\titleline}[2]{{\color{blue}Math club / \engine\hfill\color{pink} #1 of 2}\par
+\vskip 6pt{\color{blue}\hrule}\vskip 14pt
+{\centering\LARGE \color{pink} #2\par}\vskip 15pt}
+\newcommand{\note}[1]{{\centering\color{green}#1\par}\vskip 5pt}
+\newcommand{\dd}{\mathop{}\!\symup d}
+\pagecolor{paper}
+\begin{document}
+\color{ink}
+\titleline{1}{How much pie is in a bell curve?}
+Let \(f(x)=e^{-x^2}\). The graph sits above the real line. We want
+the total area under it. A useful trick is to compute the square
+of the area first.
+{\color{blue}
+\begin{align}
+  I &= \int_{-\infty}^{\infty} e^{-x^2}\,\dd x,\\
+  I^2 &= \iint_{\mathbb{R}^2} e^{-(x^2+y^2)}\,\dd x\,\dd y.
+\end{align}}
+\vfill
+\note{Time to go round in circles.}
+Put \(x=r\cos\theta\) and \(y=r\sin\theta\). The area element
+picks up a factor of \(r\), which is precisely what we need for
+the substitution \(u=r^2\).
+{\color{blue}
+\begin{align*}
+ I^2 &= \int_0^{2\pi}\int_0^\infty e^{-r^2}r\,\dd r\,\dd\theta\\
+     &= \pi\int_0^\infty e^{-u}\,\dd u=\pi.
+\end{align*}}
+\vfill
+The positive square root wins. Rescaling by \(\sqrt{a}\) now gives
+the answer for any \(a>0\).
+\begin{center}
+\setlength{\fboxsep}{10pt}
+\colorbox{yellow}{\large\(\displaystyle
+   \int_{-\infty}^\infty e^{-a x^2}\,\dd x=\sqrt{\frac{\pi}{a}}.
+\)}
+\end{center}
+\vfill
+\begin{center}\color{pink} Full marks for remembering the Jacobian! \end{center}
+\newpage
+\titleline{2}{Extra credit}
+\note{Two kinds of handwriting}
+\[
+ \mathcal{ABCFGHLPQ}\quad \mathscr{ABCFGHLPQ}\quad \mathfrak{gl}_n(\mathbb C)
+\]
+\[
+ \symbf{ABxy\alpha\beta}\quad \symbfit{ABxy\alpha\beta}\quad
+ \mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}\subset\mathbb{C}
+\]
+\vfill
+\note{Tiny hats and giant brackets}
+\[
+ T_i^j\quad a_{i_k}^{n+2}\quad f''(x)\quad \hat{\imath}\quad\vec v\quad
+ \ddot q\quad \widetilde{AB}\quad \widehat{XYZ}\quad
+ \overbrace{1+\cdots+1}^{n\text{ terms}}
+\]
+\[
+ \left\{\begin{matrix} x_1\\ x_2\\ x_3\\ x_4\\ x_5\end{matrix}\right\}
+ \quad \sqrt{\begin{pmatrix} 1&2\\3&4\\5&6\\7&8\\9&0\end{pmatrix}}
+ \qquad\sqrt[3]{\frac{a}{b}+\sqrt{c^2+d^2}}\qquad
+ \left\langle \frac xy \,\middle|\, \frac yx\right\rangle
+\]
+\vfill
+\note{Relations and maps}
+\[
+ \varnothing\quad \nexists\quad \nsubseteq\quad\lvertneqq\quad
+ \mathbb{R}\smallsetminus\mathbb{Q}\quad
+ A\xrightarrow{\;f\;} B \xrightarrow{\;g\;} C\quad
+ X\hookrightarrow Y \twoheadrightarrow Z
+\]
+\vfill
+\note{Stylistic set 04}
+{\mathversion{party}\color{blue}\Large
+\[
+ e^{i\pi}+1=0\qquad \sum_{j=0}^{\infty}\frac{i^j}{j!}=e^i
+\]}
+\vfill
+\end{document}

@@ -1,0 +1,19 @@
+Comic Sans Math — local audit
+SHA-256  89a66d4f51b3125e2595b1a8d9b72471a1b626c3adeeaafa7d73719fcf613ace
+OpenType Sanitizer passed and retained MATH.
+7,444 glyphs. 4,054 standard code points and 23 private AMS slots.
+All 2,437 distinct unicode-math-table.tex code points have ink.
+94 vertical constructions, including 33 assemblies. Variant order and connector lengths passed.
+65 horizontal constructions, including 46 assemblies. Variant order and connector lengths passed.
+HarfBuzz selected both script levels, dotless i and j, roundhand, heart dots, smiling zeros and infinity.
+All six specimen and example PDFs use only Comic Sans Math.
+lualatex passed 204 amssymb declarations and 20 companion commands without fallback.
+xelatex passed 204 amssymb declarations and 20 companion commands without fallback.
+typst 0.15.1 (unknown commit)
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)
+XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)
+8,649 sampled pairs in italic. Narrowest horizontal gap 23 per mille at 𝑇𝑉.
+8,649 sampled pairs in bold italic. Narrowest horizontal gap 23 per mille at 𝑻𝑽.
+7,396 sampled pairs in upright. Narrowest horizontal gap 42 per mille at Qj.
+Counter topology checked for 1801 drawings in the text, script and scriptscript sizes.
+FontForge validated every glyph without outline errors.
