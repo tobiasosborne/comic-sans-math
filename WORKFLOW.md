@@ -55,6 +55,12 @@ Run make setup followed by make archive. Read src/build.py for precedence. src/m
 
 For a new experiment, keep a fixed specimen and freeze its engine versions. Compare two values at a time and verify changes in actual typeset output. Distinguish invalid outlines, missing symbols, bad engine selection and aesthetic problems. A change to the nib can cure one letter while silently closing the counter of another. Re-run the contour test for all three styles. Re-run the alias sheet through both TeX engines. Keep evidence of the final OTF hash. Check that the release zip has no source-font links or developer paths.
 
+## The research note
+
+[Which primes can skip class?](proofs/Shtuka.pdf) is a seven-page mathematical specimen based on the [G0.6 proposal](https://github.com/tobiasosborne/absolute-shtuka-gauntlet/blob/072c6d5fe1b45ef032308c5cb1b3fab1833ee1d6/gauntlet/DEFINITION.md) and [G6](https://github.com/tobiasosborne/absolute-shtuka-gauntlet/blob/072c6d5fe1b45ef032308c5cb1b3fab1833ee1d6/gauntlet/G6.md). The short time-one argument relies on fixed endpoints. Keep the distinction between the proposed global object and the coarse model explicit.
+
+Edit [the Typst source](specimens/Shtuka.typ) and run `make check`. The first two sheets render to PNG at 216 dpi for GitHub, so the README shows the same glyphs as the PDF even on a machine without the font. Inspect the star labels, prime subscripts, the stacked bound on page 5 and the exceptional-set sum on page 7. Check the source links with `pdfinfo -url proofs/Shtuka.pdf`. These checks verify the typesetting and links. The mathematical argument still needs independent review.
+
 ## The outline microscope
 
 Run the proof target to generate proofs/Microscope.html. This single file contains a snapshot of the exported paths and metrics, including unencoded pieces. It works offline. Select a character, step to another size with Other forms and enable Nodes. The square marks indicate on-curve points and circles indicate controls. The axis, height guides, accent attachment and advance use the compiled MATH, OS/2 and hmtx values. Drag in Ruler mode to measure or pan with that mode off. This viewer deliberately works on the finished OTF, so the pen's analytical drawing can be compared with its actual encoded contours.

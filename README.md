@@ -22,7 +22,7 @@ This is a test from the [Absolute Shtuka Gauntlet](https://github.com/tobiasosbo
 
 ### Where Selberg enters
 
-The [seven-page note](proofs/Shtuka.pdf) proves the criterion in both directions. The useful trick on page 3 is to read **every clock at time one**. Pages 5–7 apply it to a weight-zero Hecke–Maass cusp form and ask exactly which sets of primes can be excused.
+The [seven-page note](proofs/Shtuka.pdf) proves the criterion in both directions. The useful trick on page 3 is to read **every clock at time one**. Pages 5–7 apply it to a weight-zero Hecke–Maass cusp form of congruence level. For that eigensystem Selberg’s bound says the Laplace eigenvalue is at least **1/4**. Which primes can we excuse before the interpolation question gives exactly this bound?
 
 | What a neighbourhood of the centre must contain | When the prescribed data can be interpolated |
 | --- | --- |

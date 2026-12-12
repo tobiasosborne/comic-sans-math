@@ -120,11 +120,13 @@ for char in "ij𝑖𝑗":
 assert glyph("𝒜\ufe00") != glyph("𝒜\ufe01") == glyph("𝒜", ss01=1)
 assert glyph("𝑖") != glyph("𝑖", ss04=1)
 assert glyph("0") != glyph("0", ss04=1) and glyph("∞") != glyph("∞", ss04=1)
+assert len({gs[font.getGlyphName(glyph("0", ss04=i))].width for i in (0, 1)}) == 1
 record(
     "HarfBuzz selected both script levels, dotless i and j, roundhand, heart dots, smiling zeros and infinity."
 )
 for pdf, expected in [
     ("Comic-Sans-Math", 6),
+    ("Shtuka", 7),
     ("LuaLaTeX", 2),
     ("XeLaTeX", 2),
     ("Start-Typst", 1),
@@ -136,7 +138,15 @@ for pdf, expected in [
     names = run("pdffonts", file).splitlines()[2:]
     assert any("ComicSansMath-Regular" in s for s in names)
     assert all("ComicSansMath-Regular" in s for s in names), names
-record("All six specimen and example PDFs use only Comic Sans Math.")
+record("All seven specimen and example PDFs use only Comic Sans Math.")
+links = run("pdfinfo", "-url", "proofs/Shtuka.pdf")
+for source in ("gauntlet/DEFINITION.md", "gauntlet/G6.md", "arxiv.org/pdf/1906.07717"):
+    assert source in links, source
+for page in (1, 2):
+    image = Path(f"proofs/Shtuka-{page}.png")
+    assert image.read_bytes().startswith(bytes.fromhex("89504e470d0a1a0a")), image
+    assert f"]({image})" in Path("README.md").read_text(), image
+record("Shtuka note passed page count, font, reference and README image checks.")
 src = re.sub(r"%.*", "", kps("amssymb.sty"))
 names = list(dict.fromkeys(re.findall(r"\\DeclareMathSymbol\s*\{?\\([A-Za-z]+)", src)))
 assert len(names) >= 200

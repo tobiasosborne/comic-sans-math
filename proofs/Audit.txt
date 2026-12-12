@@ -6,7 +6,8 @@ All 2,437 distinct unicode-math-table.tex code points have ink.
 94 vertical constructions, including 33 assemblies. Variant order and connector lengths passed.
 65 horizontal constructions, including 46 assemblies. Variant order and connector lengths passed.
 HarfBuzz selected both script levels, dotless i and j, roundhand, heart dots, smiling zeros and infinity.
-All six specimen and example PDFs use only Comic Sans Math.
+All seven specimen and example PDFs use only Comic Sans Math.
+Shtuka note passed page count, font, reference and README image checks.
 lualatex passed 204 amssymb declarations and 20 companion commands without fallback.
 xelatex passed 204 amssymb declarations and 20 companion commands without fallback.
 typst 0.15.1 (unknown commit)
