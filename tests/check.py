@@ -53,6 +53,13 @@ assert "MATH" in TTFont("work/sanitized.otf")
 record("OpenType Sanitizer passed and retained MATH.")
 ledger = list(csv.DictReader(open("glyphs.tsv", encoding="utf8"), delimiter="\t"))
 assert [row["glyph"] for row in ledger] == font.getGlyphOrder()
+origins = {row["glyph"]: row["source"] for row in ledger}
+for u in range(0x2200, 0x2300):
+    assert origins[c[u]].startswith("Marker /"), hex(u)
+fraktur = [u for u in c if "FRAKTUR" in ud.name(chr(u), "") or chr(u) in "ℭℌℑℜℨ"]
+assert len(fraktur) == 104
+assert all(origins[c[u]].startswith("Marker / Fraktur") for u in fraktur)
+record("All 256 Mathematical Operators and 104 Fraktur letters use marker drawings.")
 pua = sum(ud.category(chr(k)) == "Co" for k in c)
 record(f"{len(gs):,} glyphs. {len(c) - pua:,} standard code points and {pua} private AMS slots.")
 syms = {
@@ -113,9 +120,9 @@ def glyph(string, **features):
     return info[0].codepoint
 
 
-for char in "02az𝑥𝑓𝑖ℎ𝜋𝛽𝐶𝑋𝐼𝐓𝐳𝑭𝒘":
+for char in "02az𝑥𝑓𝑖ℎ𝜋𝛽𝐶𝑋𝐼𝐓𝐳𝑭𝒘ℭ𝔤𝕬𝖌":
     assert len(set(glyph(char, ssty=i) for i in range(3))) == 3, char
-for char in "ij𝑖𝑗":
+for char in "ij𝑖𝑗𝔦𝔧𝖎𝖏":
     assert glyph(char) != glyph(char, dtls=1)
 assert glyph("𝒜\ufe00") != glyph("𝒜\ufe01") == glyph("𝒜", ss01=1)
 assert glyph("𝑖") != glyph("𝑖", ss04=1)

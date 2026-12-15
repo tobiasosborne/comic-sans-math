@@ -163,3 +163,108 @@ def install(b):
     b.feats["ss04"][b.n("∞")] = b.set(
         "infiniteGrin", p + wink, b["∞"].width, "Marker / two happy loops"
     )
+
+    # Complete the Mathematical Operators block with the same nib and spacing
+    # as the elementary signs. Centre each part before composing a relation.
+    def mark(ch):
+        return b[ch].outline.center(0, 0)
+
+    dot = dab(0, 0, 58)
+    eq = mark("=")
+    wave = mark("∼")
+    put("∔", stack(dot, mark("+")), 781)
+    put("∕", pen("M-194 -409 Q20 10 182 417", 80), 589)
+    put("∢", pen("M284 232 L-290 3 L280 -224 M111 284 Q276 12 118 -281", 73))
+    put("∸", stack(dot, mark("−")), 781)
+    put("∹", wipe(319) + repeat(dot, 2, dy=267).center(330, 0), 781)
+    put(
+        "∺",
+        wipe(539, 75)
+        + dot.move(-259, 172)
+        + dot.move(259, 172)
+        + dot.move(-259, -172)
+        + dot.move(259, -172),
+        781,
+    )
+    put("∻", wave + dot.move(0, 239) + dot.move(0, -239), 781)
+    put(
+        "∾",
+        pen("M-143 -39 C-361 -248 -386 324 -101 94 C43 -21 142 -252 265 -103 Q352 36 217 98", 72),
+    )
+    put("∿", pen("M-285 0 C-259 309 -33 308 0 0 C44 -286 241 -305 286 4", 81))
+    put("≀", wave.rotate(90), 368)
+    put("≆", stack(wave, mark("≠").fit(h=457), 42), 781)
+    put("≌", stack(mark("∽"), eq, 57), 781)
+    put("≍", stack(mark("⌣"), mark("⌢"), 100), 781)
+    neg("≭", "≍")
+    bump = pen("M-279 0 L-123 4 C-91 146 86 135 118 1 L280 -3", 75)
+    put("≎", stack(bump, bump.rotate(180), 118), 781)
+    put("≏", stack(bump, mark("−"), 118), 781)
+    side("≒≓", eq + dot.move(-243, 275) + dot.move(242, -275), 781)
+    put("≖", merge(repeat(wipe(), 2, dy=288).center(0, 0), circle(102, 102, 55)), 781)
+    for ch, top in [
+        ("≗", circle(96, 95, 57)),
+        ("≘", mark("⌢").fit(w=475)),
+        ("≙", mark("∧").fit(403, 320)),
+        ("≚", mark("∨").fit(403, 320)),
+        ("≛", mark("★").fit(303, 290)),
+        ("≞", mark("m").fit(409, 281)),
+        ("≟", mark("?").fit(278, 411)),
+    ]:
+        put(ch, stack(top, eq, 59), 781)
+    label = Ink()
+    for ch in "def":
+        letter = mark(ch).xf(a=0.43, d=0.43)
+        label += letter.move(
+            x=letter.width / 2 + (label.box[2] + 35 if label.value else 0), y=letter.height / 2
+        )
+    put("≝", stack(label, eq.fit(w=label.width), 54))
+    put("≣", repeat(wipe(), 4, dy=181), 781)
+    bow = pen("M-124 391 C179 106 164 -134 -118 -391", 67)
+    put("≬", merge(bow, bow.rotate(180)), 502)
+    for ch, src in zip("≴≵≸≹", "≲≳≶≷"):
+        neg(ch, src)
+    put("⊌", mark("∪") + pen("M133 26 L-104 21 L-4 129 M-104 21 L-7 -91", 52), 770)
+    put("⊍", mark("∪") + dot.move(0, 44), 770)
+    put("⊜", circle(341, 348, 74) + eq.fit(382, 235), 846)
+    put("⊦", pen("M-193 309 Q-201 60 -193 -302 M-187 3 L217 -4", 77))
+    put("⊧", pen("M-193 309 L-190 -302 M-187 105 L211 102 M-188 -91 L215 -97", 77))
+    side("⊰⊱", pen("M146 182 C277 348 406 74 -277 0 C406 -74 277 -348 146 -182", 60))
+    ring = circle(132, 132, 65)
+    side("⊶⊷", merge(ring.move(-366), wipe(481, 71), dab(366, 0, 158)))
+    put("⊸", merge(ring.move(229), wipe(482, 74).move(-134)))
+    spoke = wipe(177, 72).move(194)
+    put("⊹", sum((spoke.rotate(i * 90) for i in range(4)), Ink()), 781)
+    put("⊺", pen("M-139 303 L137 298 M0 296 Q-8 39 5 -313", 81))
+    put("⊽", stack(mark("−"), mark("∨")), 781)
+    put("⊾", pen("M-252 289 L-261 -266 L279 -268 M-253 90 Q68 72 102 -258", 78))
+    put("⊿", pen("M-293 -268 L279 293 L281 -259 Z", 78))
+    put("⋇", merge(mark("×"), wipe()) + dot.move(0, 216) + dot.move(0, -216), 781)
+    cross = pen("M-293 259 L296 -246 M-289 -251 L287 258", 77)
+    bar = pen("M-293 259 Q-284 -2 -289 -251", 77)
+    side("⋉⋊", merge(cross, bar), 804)
+    put("⋈", merge(cross, bar, bar.rotate(180)), 804)
+    side("⋋⋌", pen("M-279 259 L267 -260 M-255 -249 L2 -2", 81), 781)
+    put("⋍", stack(mark("∽"), wipe()), 781)
+    side_v = pen("M-242 244 Q-51 49 0 -255 Q55 58 242 248", 80)
+    put("⋎", side_v, 770)
+    put("⋏", side_v.rotate(180), 770)
+    put("⋔", merge(mark("∩"), pen("M-3 -261 L4 376", 74)), 770)
+    put("⋕", merge(eq, eq.rotate(90)), 781)
+    side("⋖⋗", mark("<") + dot.move(137), 781)
+    side("⋜⋝", stack(eq, mark("<").fit(h=455), 63), 781)
+    side("⋞⋟", stack(eq, mark("≺").fit(h=466), 63), 781)
+    side("⋤⋥", stack(mark("⊏"), pen("M-275 1 L272 2 M-56 -114 L59 117", 68), 13), 781)
+
+    # Membership variants share the same bowl, with mirrored contains forms.
+    elem = mark("∈")
+    small = mark("∊")
+    side("⋲⋺", merge(elem, wipe(226, 73).move(-322)))
+    side("⋳⋻", merge(elem, pen("M258 243 L259 -2", 76)), 752)
+    side("⋴⋼", mark("⋳").fit(small.width, small.height), 605)
+    put("⋵", stack(dot, elem), 752)
+    side("⋶⋽", stack(wipe(522, 71), elem), 752)
+    side("⋷⋾", stack(wipe(405, 61), small), 605)
+    put("⋸", stack(elem, wipe(522, 71)), 752)
+    put("⋹", merge(mark("⊂"), eq.fit(576, 232).move(-20)), 752)
+    put("⋿", pen("M287 258 L-276 249 L-271 -249 L286 -244 M-269 0 L257 6", 79), 781)

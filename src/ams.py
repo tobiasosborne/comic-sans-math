@@ -1,7 +1,7 @@
 """Access variants for traditional AMS commands lacking a single Unicode scalar."""
 
 from book import ROOT
-from ink import AXIS, oval, read, repeat, stroke
+from ink import AXIS, oval, repeat, stroke
 
 
 def install(b):
@@ -71,9 +71,9 @@ def install(b):
         mid = repeat(stroke(0, -267, 0, 267, 52), count, 144).center(0, 0)
         variant(name, mid, 231 + (count - 1) * 144)
         variant("n" + name, mid.union(stroke(-132, -258, 132, 258, 45)), 362)
-    for ch, char in [("varpropto", "∝"), ("smallsmile", "⌣"), ("smallfrown", "⌢")]:
-        src = b.bc[ord(char)] + ".var"
-        variant(ch, read(b.bgs, src), b.bgs[src].width)
+    for name, ch in [("varpropto", "∝"), ("smallsmile", "⌣"), ("smallfrown", "⌢")]:
+        g = b[ch]
+        variant(name, g.outline.xf(a=0.76, d=0.82), g.width * 0.76)
     wave = b["∼"].outline.xf(d=1.36)
     variant("thicksim", wave, 740)
     variant("thickapprox", repeat(wave, 2, dy=218), 740)

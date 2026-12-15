@@ -1,4 +1,5 @@
 """Large operators, with separate pen paths for displays and text."""
+# Display nibs are optically lightened by about 8%. Keep inline widths independent.
 
 from ink import AXIS, repeat
 from marker import dab, hollow, merge, pen
@@ -20,7 +21,7 @@ def sigma(i, bb=False):
         "M766 907 C535 903 349 936 106 923 C228 785 401 601 547 463 C411 379 249 162 95 14 C323 23 568 15 803 -1",
         "M1069 1353 C745 1355 403 1401 117 1379 C290 1191 524 921 745 709 C543 533 311 212 79 15 C418 40 803 19 1116 7",
     ][i]
-    t = [111, 139][i]
+    t = [111, 128][i]
     if bb:
         return hollow(pen(d, t * 1.65), pen(d, t * 0.72))
     return pen(d, t)
@@ -32,7 +33,7 @@ def product(i):
             "M51 949 C282 919 712 930 984 951 M255 924 C228 625 291 371 252 8 M791 921 C771 629 769 259 806 19",
             "M56 1344 C437 1310 1049 1336 1347 1356 M315 1327 C339 936 304 333 321 -5 M1078 1331 C1040 906 1105 510 1091 23",
         ][i],
-        [111, 137][i],
+        [111, 126][i],
     )
 
 
@@ -42,7 +43,7 @@ def integral(i):
             "M37 106 C68 -34 224 -34 272 72 C348 237 225 653 340 906 C393 1023 541 1004 578 905",
             "M58 144 C116 -54 344 -73 420 150 C573 600 406 1393 546 1819 C615 2028 806 2013 876 1868",
         ][i],
-        [104, 133][i],
+        [104, 122][i],
         0.075,
     )
 
@@ -107,7 +108,7 @@ def install(b):
             dx = (394, 552)[i]
             p = repeat(integral(i), num, dx).center(0, 0)
             r = (224, 318)[i]
-            t = (71, 88)[i]
+            t = (71, 81)[i]
             if ch in "∮∯∰∲∳":
                 p = merge(p, circle(r + dx * (num - 1) / 2, r, t))
             if ch in "∱∲∳":
@@ -138,20 +139,20 @@ def install(b):
     for ch in "⊕⊖⊗⊙⊘⊚":
         b.set(ch, inside(ch, 708, 75).center(431, AXIS), 862, "Marker / circled")
     for ch in "⨀⨁⨂":
-        big(b, ch, [inside(ch, 1000, 90), inside(ch, 1414, 108)], (1158, 1591))
+        big(b, ch, [inside(ch, 1000, 90), inside(ch, 1414, 99)], (1158, 1591))
     for k, l, r, a, d in [
         ("round", "∪", "∩", "⋃", "⋂"),
         ("square", "⊔", "⊓", "⨆", "⨅"),
         ("vee", "∨", "∧", "⋁", "⋀"),
     ]:
-        forms = [cup(524, 539, 83, k), cup(774, 910, 102, k), cup(1062, 1303, 123, k)]
+        forms = [cup(524, 539, 83, k), cup(774, 910, 102, k), cup(1062, 1303, 113, k)]
         for s, lg, dy in [(l, a, 1), (r, d, -1)]:
             p = forms[0].xf(d=dy)
             b.set(s, p.center(385, AXIS), 770, "Marker / sets")
             big(b, lg, [p.xf(d=dy) for p in forms[1:]], (1045, 1397))
         if k == "round":
             adds = []
-            for p, size, t in zip(forms, [126, 185, 276], [71, 82, 94]):
+            for p, size, t in zip(forms, [126, 185, 276], [71, 82, 86]):
                 q = pen(f"M{-size} -3 L{size} 3", t)
                 adds.append(merge(p.center(0, 0), q.move(y=23), q.rotate(90).move(y=23)))
             b.set("⊎", adds[0].center(385, AXIS), 770, "Marker / sets")

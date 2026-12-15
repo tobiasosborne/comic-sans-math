@@ -3,6 +3,7 @@ import classroom
 import cursive
 import extras
 import fences
+import fraktur
 import hands
 import operators
 import scribbles
@@ -17,6 +18,7 @@ scribbles.install(b)
 fences.install(b)
 stretch.install(b)
 cursive.install(b)
+fraktur.install(b)
 extras.install(b)
 classroom.install(b)
 textmarks.install(b)

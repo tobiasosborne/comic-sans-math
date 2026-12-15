@@ -80,3 +80,12 @@ def install(b):
     put("ш", pen("M0 463 L2 21 Q273 0 534 31 L529 460 M263 451 L262 35", 95))
     p = circle(349, 351, 65)
     put("Ⓢ", (p + b["S"].outline.fit(330, 408).center(0, 0)).move(y=289))
+
+    # Literal Unicode scripts in prose use the same masters as math scripts.
+    for chars, baseline in [("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁱⁿ", 323), ("₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎", -167)]:
+        for ch in chars:
+            base = ud.normalize("NFKC", ch)
+            n = b.n(base)
+            master = b[b.feats["ssty"].get(n, [n])[0]]
+            p = master.outline.xf(a=0.61, d=0.61).move(y=baseline)
+            put(ch, p, master.width * 0.61)

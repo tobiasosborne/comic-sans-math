@@ -1,7 +1,8 @@
 Comic Sans Math — local audit
-SHA-256  89a66d4f51b3125e2595b1a8d9b72471a1b626c3adeeaafa7d73719fcf613ace
+SHA-256  05e3a712b8cb914fa4017df37c0c52c0e30eb81de76e7825ceeb3213cc588149
 OpenType Sanitizer passed and retained MATH.
-7,444 glyphs. 4,054 standard code points and 23 private AMS slots.
+All 256 Mathematical Operators and 104 Fraktur letters use marker drawings.
+7,552 glyphs. 4,054 standard code points and 23 private AMS slots.
 All 2,437 distinct unicode-math-table.tex code points have ink.
 94 vertical constructions, including 33 assemblies. Variant order and connector lengths passed.
 65 horizontal constructions, including 46 assemblies. Variant order and connector lengths passed.
@@ -16,5 +17,5 @@ XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)
 8,649 sampled pairs in italic. Narrowest horizontal gap 23 per mille at 𝑇𝑉.
 8,649 sampled pairs in bold italic. Narrowest horizontal gap 23 per mille at 𝑻𝑽.
 7,396 sampled pairs in upright. Narrowest horizontal gap 42 per mille at Qj.
-Counter topology checked for 1801 drawings in the text, script and scriptscript sizes.
+Counter topology checked for 2125 drawings in the text, script and scriptscript sizes.
 FontForge validated every glyph without outline errors.

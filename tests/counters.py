@@ -39,6 +39,14 @@ for u, n in cmap.items():
     ch = ud.normalize("NFKC", chr(u))
     if len(ch) != 1 or ch not in string.ascii_letters + string.digits:
         continue
+    if "FRAKTUR" in ud.name(chr(u), "") or chr(u) in "ℭℌℑℜℨ":
+        count = 2 if ch in "BDQ" else int(ch in "AOPRabdegkopq")
+        assert len(scripts[n]) == 2
+        for gn in [n] + scripts[n]:
+            check(gn, count)
+            if ch in "ij":
+                check(dots[gn], 0)
+        continue
     if not (
         u < 128
         or 0x1D400 <= u < 0x1D49C

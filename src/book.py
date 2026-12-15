@@ -225,7 +225,7 @@ class Book:
             met[n] = (scale(g.width), round(p.box[0]))
         fam = "Comic Sans Math"
         ps = "ComicSansMath-Regular"
-        version = "1.000"
+        version = "1.001"
         credit = "Original drawings copyright 2026 Comic Sans Math contributors. " + namesource(
             self.base, 0
         )

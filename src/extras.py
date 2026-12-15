@@ -1,6 +1,7 @@
 """Cross-engine mappings and auxiliary symbols."""
 
 from ink import AXIS, bar, poly, rect, repeat, stroke
+from marker import pen
 
 
 def white_arrow(end):
@@ -47,9 +48,22 @@ def white_arrow(end):
 
 
 def install(b):
-    for dst, src in zip("אבגד", "ℵℶℷℸ"):
-        g = b[src]
-        b.set(dst, g.outline, g.width, "STIX Two Math / Hebrew for Typst", g.ic, g.accent)
+    # Typst also uses the Hebrew code points for these four cardinal numbers.
+    for sym, letter, path in [
+        (
+            "ℵ",
+            "א",
+            "M56 690 Q307 403 570 15 M115 18 C24 218 74 361 226 484 M413 233 Q596 405 519 681",
+        ),
+        ("ℶ", "ב", "M53 654 Q292 698 408 633 Q517 555 463 46 M31 28 Q256 44 572 26"),
+        ("ℷ", "ג", "M102 654 Q335 736 321 500 Q297 212 399 19 M336 245 Q141 236 35 21"),
+        ("ℸ", "ד", "M43 665 Q301 676 574 655 M443 656 Q421 388 452 19"),
+    ]:
+        p = pen(path, 94)
+        w = p.width + 126
+        for ch in (sym, letter):
+            n = b.set(ch, p.center(w / 2), w, "Marker / Hebrew", accent=w / 2)
+            b.feats["ssty"].pop(n, None)
     for cp, n in sorted(b.c.items()):
         alt = b.feats["ss01"].get(n)
         if alt:
