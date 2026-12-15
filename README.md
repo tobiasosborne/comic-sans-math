@@ -8,7 +8,7 @@ An OpenType math font for **Typst, LuaLaTeX and XeLaTeX**. It works without Comi
 
 The faces are optional. Switch on **stylistic set 4** for heart-shaped dots on *i* and *j*, a smiling zero and two faces inside infinity. The zero still takes up exactly as much space. We have standards.
 
-The Latin and Greek variables, sums, integrals and stretchy brackets are drawn with a marker. **Some glyphs still use STIX Two Math**, including alternate roundhand and many specialised symbols.
+The same marker draws the variables, sums, integrals and stretchy brackets. Version 2 also brings that handwriting to the phonetic alphabet, chess pieces and musical signs. **Every glyph now comes from the project’s own drawings.**
 
 ## Use it
 
@@ -48,19 +48,18 @@ Inside mathematics use `\symbf` and `\symbfit` for bold variables. The [full exa
 
 ## Glyph coverage
 
-Version 1.001 contains **7,552 glyphs**, counting script sizes, larger variants and the pieces used to assemble tall or wide symbols.
+Version 2.000 contains **7,641 glyphs**, counting script sizes, larger variants and the pieces used to assemble tall or wide symbols.
 
 | Source | Glyphs | Examples |
 | --- | ---: | --- |
-| Marker drawings | 5,138 | Latin and Greek variables, cursive, double-struck letters, regular and bold Fraktur, and all 256 signs in the Mathematical Operators block |
+| Marker drawings | 7,624 | Latin and Greek variables, chancery and roundhand, double-struck letters, regular and bold Fraktur, and both the Mathematical Operators and Supplemental Mathematical Operators blocks |
 | Supplementary AMS variants | 17 | Legacy LaTeX signs such as `\smallsmile` and `\varpropto` |
-| STIX Two Math | 2,397 | Alternate roundhand, phonetic letters and specialised arrows and relations |
 
 To check a particular glyph, look in the **source** column of the [glyph ledger](glyphs.tsv). The [symbol index](proofs/Symbol-index.pdf) shows the repertoire in print. The font supports short passages of text. It has no separate text italic, full bold math version or pdfLaTeX encoding.
 
 ## Specimens and tools
 
-[Inspect the curves at 4×](proofs/Loupe.html) · [LuaLaTeX specimen](proofs/LuaLaTeX.pdf) · [XeLaTeX specimen](proofs/XeLaTeX.pdf)
+[Letters and sounds](proofs/Letters.pdf) · [Compare the calligraphic capitals](proofs/Capitals.pdf) · [Inspect the curves at 4×](proofs/Loupe.html) · [LuaLaTeX specimen](proofs/LuaLaTeX.pdf) · [XeLaTeX specimen](proofs/XeLaTeX.pdf)
 
 Open the [outline microscope](proofs/Microscope.html) in a browser after extracting the project. Select a glyph, enable **Nodes** to inspect the Bézier handles, then drag with **Ruler** to measure ink or space. **Other forms** includes larger variants, scripts and assembly pieces.
 
@@ -74,11 +73,13 @@ This [seven-page sample](proofs/Shtuka.pdf) shows the regular font in a research
 
 The [development notebook](WORKFLOW.md) covers drawing, spacing and testing. The [audit](proofs/Audit.txt) records the checks for the shipped font.
 
-Run **make setup** followed by **make archive** on Linux or WSL. The default setup uses uv and Python 3.11. For a font-only build after setup, use **make font**. The project includes the pinned Python requirements and the open [STIX Two Math](https://github.com/stipub/stixfonts) 2.12 b168 source font. Leave `STIX_MATH` unset to use this version. Set it to a different STIX OTF path for local experiments. Full checks use Typst, TeX Live with unicode-math and amssymb, Poppler, Cairo, DejaVu Sans Mono, MuPDF, and the system Python FontForge module. No Microsoft font files are needed.
+Run **make setup** followed by **make archive** on Linux or WSL. The default setup uses uv and Python 3.11. For a font-only build after setup, use **make font**. The font builds from the Python drawings and [Unicode repertoire](src/repertoire.py) without any input font. Full checks use Typst, TeX Live with unicode-math and amssymb, Poppler, Cairo, DejaVu Sans Mono, MuPDF, and the system Python FontForge module. No Microsoft font files are needed.
 
 ## Provenance and licences
 
 Comic Sans Math is an independent mathematical companion inspired by Comic Sans MS. It is unaffiliated with Microsoft. The name describes the intended pairing. No endorsement or clearance of the name is claimed.
+
+Earlier releases used outlines from [STIX Two Math](https://github.com/stipub/stixfonts). The repository keeps the reference font for historical comparisons. The build and release archive are independent of it.
 
 **The fonts are under the [SIL Open Font License 1.1](LICENSE).** Keep the [project and STIX notices](licences/OFL.txt) with the fonts. Documents you typeset can use your choice of licence.
 

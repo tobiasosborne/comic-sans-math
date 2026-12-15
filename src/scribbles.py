@@ -1,12 +1,24 @@
 """Small marks, elementary operators and relation families."""
 
+import strokes
 from ink import AXIS, Ink, repeat
 from marker import dab, merge, pen
 from operators import circle
 
 
-def wipe(w=560, t=84):
-    return pen(f"M{-w / 2} -2 C{-w * 0.32} -13 {w * 0.16} 10 {w / 2} 2", t, 0.012)
+def wipe(w=560, t=84, *, scale=1):
+    return pen(f"M{-w / 2} -2 C{-w * 0.32} -13 {w * 0.16} 10 {w / 2} 2", t, 0.012, scale=scale)
+
+
+def plus_sign(scale=1):
+    return merge(wipe(scale=scale), pen("M3 -277 C11 -88 -13 94 0 277", 87, scale=scale))
+
+
+def times_sign(scale=1):
+    return merge(
+        pen("M-212 203 C-128 170 130 -162 215 -206", 91, scale=scale),
+        pen("M207 211 Q135 177 -215 -214", 91, scale=scale),
+    )
 
 
 def star(r, t, arms):
@@ -70,24 +82,19 @@ def install(b):
     put(
         "⋆",
         pen(
-            "M0 271 L64 75 L263 63 L104 -68 L151 -236 L0 -132 L-164 -243 L-111 -59 L-255 68 L-60 72 Z",
+            strokes.STAR,
             62,
         ),
         681,
     )
     put("☆", b["⋆"].outline.fit(739, 754), 855)
     minus = wipe()
-    plus = merge(minus, pen("M3 -277 C11 -88 -13 94 0 277", 87))
+    plus = plus_sign()
     pair = repeat(minus, 2, dy=214).center(0, 0)
     put("+", plus)
     put("−", minus)
     put("=", pair)
-    put(
-        "×",
-        merge(
-            pen("M-212 203 C-128 170 130 -162 215 -206", 91), pen("M207 211 Q135 177 -215 -214", 91)
-        ),
-    )
+    put("×", times_sign())
     put("÷", minus + dot.move(8, 203) + dot.move(-6, -201))
     pm = stack(plus.fit(521, 468), wipe(452, 80), 59)
     put("±", pm)
@@ -103,7 +110,7 @@ def install(b):
     put("∴", tri)
     put("∵", tri.rotate(180))
     # Each lobe has its own direction, giving a narrow crossing and two counters.
-    left = pen("M0 0 C-157 253 -373 198 -377 9 C-381 -214 -144 -231 0 0 Z", 81)
+    left = pen(strokes.LOOP, 81)
     put("∞", merge(left, left.rotate(180)), 963)
     put("∝", merge(left, pen("M247 152 C113 199 27 38 -2 -1 C50 -73 143 -186 238 -151", 77)), 860)
     wave = pen("M-277 -53 C-148 174 104 -174 277 52", 81)
@@ -116,8 +123,8 @@ def install(b):
     put("≅", stack(wave, pair, 57))
     put("≂", stack(minus, wave, 55))
     put("≊", stack(repeat(wave, 2, dy=210), minus, 45))
-    lt = pen("M280 257 C112 179 -124 88 -269 3 Q-122 -60 274 -244", 82)
-    prec = pen("M256 284 C149 155 -151 33 -271 0 C-112 -31 136 -138 268 -264", 79)
+    lt = pen(strokes.LESS, 82)
+    prec = pen(strokes.PRECEDES, 79)
     for i, flip in enumerate([1, -1]):
 
         def two(chars, p, w=781):
@@ -131,19 +138,21 @@ def install(b):
         two("⩽⩾", stack(rel, pen("M-271 92 L268 -105", 75), -31))
         for chars, p in [("≲≳", wave), ("≦≧", pair), ("≶≷", rel.xf(a=-1)), ("⪅⪆", b["≈"].outline)]:
             two(chars, stack(rel, p, 63))
-        two("≼≽", stack(pre, minus, 65))
+        # Curved lower rule, distinct from the horizontal one on ⪯ and ⪰.
+        curved = pen("M-266 108 C-85 76 159 -11 267 -111", 73)
+        two("≼≽", stack(pre, curved, -42))
         two("≾≿", stack(pre, wave, 65))
-        two("⋚⋛", stack(stack(rel, pair, 61), rel.xf(a=-1), 61))
+        two("⋚⋛", stack(stack(rel, minus, 61), rel.xf(a=-1), 61))
         two("≪≫", repeat(lt.fit(521, 546), 2, 359), 1014)
         two("⋘⋙", repeat(lt.fit(478, 521), 3, 321), 1273)
-        subset = pen("M263 244 C-67 274 -275 258 -269 -13 C-265 -249 -76 -259 259 -230", 82)
+        subset = pen(strokes.SUBSET, 82)
         square = pen("M260 244 Q-5 245 -254 247 Q-269 -11 -260 -248 L265 -242", 82)
         for chars, p in [("⊂⊃", subset), ("⊏⊐", square)]:
             two(chars, p)
         for chars, p in [("⊆⊇", subset), ("⊑⊒", square)]:
             two(chars, stack(p, minus, 71))
         two("⫅⫆", stack(subset, pair, 72))
-        elem = merge(subset, pen("M-250 9 Q-52 -7 219 8", 78))
+        elem = merge(subset, pen(strokes.MEMBERSHIP_BAR, 78))
         two("∈∋", elem, 752)
         two("∊∍", elem.fit(472, 439), 605)
     put("∅", merge(circle(287, 295, 83), pen("M-238 -336 L268 352", 73)), 783)
@@ -168,11 +177,9 @@ def install(b):
     put("⊢", b["⊥"].outline.rotate(-90), 796)
     put("⊣", b["⊥"].outline.rotate(90), 796)
     put("⊨", pen("M-291 -307 Q-299 9 -290 310 M-278 104 L274 96 M-285 -91 L264 -104", 80), 805)
-    for ch, orig in zip("≠≢≁≄≇≉≮≯≰≱⊄⊅⊈⊉∉∌∄⊀⊁⋠⋡↚↛", " =≡∼≃≅≈<>≤≥⊂⊃⊆⊇∈∋∃≺≻≼≽←→".strip()):
+    for ch, orig in zip("≠≢≁≄≇≉≮≯≰≱⊄⊅⊈⊉∉∌∄⊀⊁⋠⋡", " =≡∼≃≅≈<>≤≥⊂⊃⊆⊇∈∋∃≺≻≼≽".strip()):
         neg(ch, orig)
-    sq = pen(
-        "M-299 292 Q74 313 310 295 Q300 54 303 -306 Q-5 -291 -301 -302 Q-311 -44 -299 292 Z", 76
-    )
+    sq = pen(strokes.SQUARE, 76)
     for ch, p in [
         ("□", Ink()),
         ("⊡", dot),

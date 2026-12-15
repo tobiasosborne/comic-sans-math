@@ -14,6 +14,8 @@ typeset_latex() {
     cp "work/$2.pdf" "proofs/$2.pdf"
 }
 typeset_math specimens/Comic.typ proofs/Comic-Sans-Math.pdf
+typeset_math specimens/Capitals.typ proofs/Capitals.pdf
+typeset_math specimens/Letters.typ proofs/Letters.pdf
 typeset_math specimens/Shtuka.typ proofs/Shtuka.pdf
 for page in 1 2; do
     pdftoppm -f "$page" -l "$page" -r 216 -singlefile -png proofs/Shtuka.pdf "proofs/Shtuka-$page"

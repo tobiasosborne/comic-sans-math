@@ -73,3 +73,26 @@ for start in (0x1D434, 0x1D468, 0):
         f"{len(pairs):,} sampled pairs in { {0: 'upright', 0x1D434: 'italic', 0x1D468: 'bold italic'}[start] }. Narrowest horizontal gap {pairs[0][0]} per mille at {pairs[0][1]}."
     )
     assert pairs[0][0] >= 15, pairs[:5]
+
+# Compare both script hands at each weight, including the historical capitals
+# in Letterlike Symbols. Resolve the alternate from GSUB as a typesetter does.
+features = f["GSUB"].table
+ss01 = next(r.Feature for r in features.FeatureList.FeatureRecord if r.FeatureTag == "ss01")
+alternate = features.LookupList.Lookup[ss01.LookupListIndex[0]].SubTable[0].mapping
+for style, letters in (
+    ("regular", "𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵"),
+    ("bold", "𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩"),
+):
+    for hand in ("chancery", "roundhand"):
+        names = {ch: c[ord(ch)] for ch in letters}
+        if hand == "roundhand":
+            names = {ch: alternate[n] for ch, n in names.items()}
+        prof = {ch: profile(n) for ch, n in names.items()}
+        gap, pair = min(
+            (round(np.min(prof[j][0] - prof[i][1]) + prof[i][2]), i + j)
+            for i, j in product(letters, repeat=2)
+        )
+        print(
+            f"{len(letters) ** 2} sampled pairs in {style} {hand}. Narrowest horizontal gap {gap} per mille at {pair}."
+        )
+        assert gap >= 15, (hand, style, gap, pair)

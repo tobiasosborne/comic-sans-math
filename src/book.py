@@ -1,4 +1,4 @@
-"""OpenType layout and source selection for the local Comic Sans build."""
+"""Compile the project drawings and layout data into an OpenType math font."""
 
 import csv
 import os
@@ -11,17 +11,12 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.otlLib.builder import buildMathTable
 from fontTools.pens.t2CharStringPen import T2CharStringPen
-from fontTools.ttLib import TTFont
 
-from ink import AXIS, RULE, Ink, read, with_extrema
+from ink import AXIS, RULE, Ink
 from marker import grid
+from repertoire import glyph_name, repertoire
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def stix():
-    p = os.environ.get("STIX_MATH") or ROOT / "sources" / "STIXTwoMath-Regular.otf"
-    return TTFont(p, recalcTimestamp=False)
 
 
 @dataclass
@@ -38,33 +33,36 @@ def scale(n):
     return round(n * 2)
 
 
-def namesource(f, index):
-    return f["name"].getDebugName(index) or ""
-
-
-def glyph_name(i):
-    return f"uni{i:04X}" if i <= 65535 else f"u{i:05X}"
-
-
 class Book:
     def __init__(self):
-        self.base = stix()
-        self.bgs = self.base.getGlyphSet()
-        self.bc = self.base.getBestCmap().copy()
+        self.c = {u: glyph_name(u) for u in repertoire()}
         self.g = {}
-        self.c = {}
         self.v, self.h, self.va, self.ha = {}, {}, {}, {}
         self.feats = defaultdict(dict)
         self.uvs = []
-        self.ext = set()
-        self._extended_repertoire()
+        # U+2113 SCRIPT SMALL L is a separate mathematical symbol.
+        for u, n in self.c.items():
+            title = ud.name(chr(u), "")
+            if (
+                u != 0x2113
+                and title.startswith(
+                    ("MATHEMATICAL SCRIPT ", "MATHEMATICAL BOLD SCRIPT ", "SCRIPT ")
+                )
+                and ud.category(chr(u)) in ("Lu", "Ll")
+            ):
+                self.feats["ss01"][n] = n + ".ss01"
+        for ch in "∅∩∪≨≩≲≳⊊⊋⊓⊔⊕⊗⊜⋚⋛⨼⨽⪝⪞⪬⪭⫋⫌":
+            self.uvs.append((ord(ch), 0xFE00, self.n(ch) + ".var"))
+        for ch in "ℏℓ⊕⊗♮♯":
+            n = self.n(ch)
+            self.feats["ssty"][n] = [n + ".ssty", n + ".ssty2"]
 
     def n(self, key):
         if len(key) > 1:
             return key
         i = ord(key)
         if i not in self.c:
-            self.c[i] = self.bc.get(i, glyph_name(i))
+            self.c[i] = glyph_name(i)
         return self.c[i]
 
     def set(self, key, p, w, origin="Comic Sans", ic=0, accent=None, kern=None):
@@ -83,102 +81,8 @@ class Book:
         if parts:
             a[n] = (parts, ic)
 
-    def _extended_repertoire(self):
-        """Keep Unicode mathematics, constructions, variation sequences and secondary alphabets."""
-        f = self.base
-        t = f["MATH"].table
-        gi = t.MathGlyphInfo
-
-        def values(info, cov, rec):
-            return {n: r.Value for n, r in zip(getattr(info, cov).glyphs, getattr(info, rec))}
-
-        ic = values(gi.MathItalicsCorrectionInfo, "Coverage", "ItalicsCorrection")
-        ac = values(gi.MathTopAccentAttachment, "TopAccentCoverage", "TopAccentAttachment")
-        self.ext.update(gi.ExtendedShapeCoverage.glyphs)
-
-        def take(n, sy=1, sx=1):
-            if n in self.g:
-                return
-            p = read(self.bgs, n)
-            self.set(
-                n,
-                p.xf(a=sx, d=sy),
-                self.bgs[n].width * sx,
-                "STIX Two Math",
-                ic.get(n, 0) * sx,
-                ac[n] * sx if n in ac else None,
-            )
-
-        take(".notdef")
-        for u, n in self.bc.items():
-            if not (u <= 0x3FF or 0x1D00 <= u <= 0x30FF or 0xFE00 <= u <= 0xFEFF or u >= 0x1D400):
-                continue
-            self.c[u] = n
-            nam = ud.name(chr(u), "")
-            secondary = (
-                0x1D49C <= u <= 0x1D6A3
-                or 0x1D756 <= u <= 0x1D7FF
-                or (0x2100 <= u <= 0x214F and ud.category(chr(u))[0] == "L")
-            )
-            high = secondary and ("CAPITAL" in nam or "DIGIT" in nam or u in (0x2111, 0x211C))
-            take(
-                n,
-                1.116 if high else (1.052 if secondary else 1.0),
-                1.066 if secondary and "MONOSPACE" not in nam else 1,
-            )
-        for tag in ("Vert", "Horiz"):
-            v = t.MathVariants
-            for n, r in zip(
-                getattr(v, tag + "GlyphCoverage").glyphs, getattr(v, tag + "GlyphConstruction")
-            ):
-                if n not in self.g:
-                    continue
-                items = []
-                for var in r.MathGlyphVariantRecord:
-                    take(var.VariantGlyph)
-                    items.append((var.VariantGlyph, var.AdvanceMeasurement))
-                parts = []
-                corr = 0
-                if r.GlyphAssembly:
-                    corr = r.GlyphAssembly.ItalicsCorrection.Value
-                    for a in r.GlyphAssembly.PartRecords:
-                        take(a.glyph)
-                        parts.append(
-                            (
-                                a.glyph,
-                                a.PartFlags,
-                                min(a.StartConnectorLength, a.FullAdvance),
-                                min(a.EndConnectorLength, a.FullAdvance),
-                                a.FullAdvance,
-                            )
-                        )
-                self.variants(n, items, tag == "Vert", parts, corr)
-        gsub = f["GSUB"].table
-        for feat in gsub.FeatureList.FeatureRecord:
-            tag = feat.FeatureTag
-            if tag not in ("dtls", "flac", "ssty", "ss01"):
-                continue
-            for li in feat.Feature.LookupListIndex:
-                for sub in gsub.LookupList.Lookup[li].SubTable:
-                    for n, targ in getattr(sub, "mapping", getattr(sub, "alternates", {})).items():
-                        if n not in self.g:
-                            continue
-                        for z in targ if isinstance(targ, list) else [targ]:
-                            take(z)
-                        self.feats[tag][n] = targ
-        for cmap in f["cmap"].tables:
-            if cmap.format != 14:
-                continue
-            for vs, lst in cmap.uvsDict.items():
-                for cp, n in lst:
-                    if cp not in self.c or cp == 48:
-                        continue
-                    if n:
-                        take(n)
-                    self.uvs.append((cp, vs, n))
-
     def export(self):
-        # Drop unused pieces after replacement of the construction families.
+        # Follow every substitution, variant and assembly from the encoded repertoire.
         live = set(self.c.values()) | {".notdef"} | {n for _, _, n in self.uvs if n}
         while True:
             old = len(live)
@@ -193,28 +97,17 @@ class Book:
             if len(live) == old:
                 break
         self.g = {n: g for n, g in self.g.items() if n in live}
-        assert not live - self.g.keys(), live - self.g.keys()
-        # Adobe's Delta, Omega and mu names refer to compatibility characters.
-        # Use semantic names for the Greek alphabet where these names collide.
-        for u in (0x394, 0x3A9, 0x3BC):
-            old = self.c[u]
-            new = glyph_name(u)
-            if old == new or new in self.g:
-                continue
-            self.c[u] = new
-            self.g[new] = self.g.pop(old)
-            live.remove(old)
-            live.add(new)
-            for table in self.feats.values():
-                if old in table:
-                    table[new] = table.pop(old)
+        missing = live - self.g.keys()
+        if missing:
+            raise ValueError(f"Missing drawings for {sorted(missing)}")
+        self.g = {".notdef": self.g[".notdef"], **self.g}
         fb = FontBuilder(2000, isTTF=False)
         fb.setupGlyphOrder(list(self.g))
         fb.setupCharacterMap(self.c, uvs=self.uvs)
         met = {}
         cs = {}
         for n, g in self.g.items():
-            p = (with_extrema if g.origin.startswith("STIX") else grid)(g.outline.xf(a=2, d=2))
+            p = grid(g.outline.xf(a=2, d=2))
             # Resolve numerical noise at half-grid ties before encoding deltas.
             p.value = [
                 (op, tuple((round(x, 7), round(y, 7)) for x, y in pts)) for op, pts in p.value
@@ -225,11 +118,12 @@ class Book:
             met[n] = (scale(g.width), round(p.box[0]))
         fam = "Comic Sans Math"
         ps = "ComicSansMath-Regular"
-        version = "1.001"
-        credit = "Original drawings copyright 2026 Comic Sans Math contributors. " + namesource(
-            self.base, 0
+        version = "2.000"
+        credit = (
+            "Copyright 2026 Comic Sans Math contributors. "
+            "Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)"
         )
-        note = "Independent mathematical typeface. Includes adapted STIX Two Math components. Licensed under the SIL Open Font License 1.1."
+        note = "Independent mathematical typeface. Licensed under the SIL Open Font License 1.1."
         fb.setupCFF(
             ps,
             dict(
@@ -256,12 +150,11 @@ class Book:
                 4: fam + " Regular",
                 5: "Version " + version,
                 6: ps,
-                7: namesource(self.base, 7),
                 8: "Comic Sans Math contributors",
-                9: "Comic Sans Math contributors. STIX drawings by " + namesource(self.base, 9),
+                9: "Comic Sans Math contributors",
                 10: note,
-                13: namesource(self.base, 13),
-                14: namesource(self.base, 14),
+                13: "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+                14: "https://openfontlicense.org/",
                 16: fam,
                 17: "Regular",
             },
@@ -272,8 +165,8 @@ class Book:
             sTypoAscender=1820,
             sTypoDescender=-640,
             sTypoLineGap=0,
-            usWinAscent=2040,
-            usWinDescent=760,
+            usWinAscent=2240,
+            usWinDescent=1000,
             sxHeight=1044,
             sCapHeight=1496,
             fsType=0,
@@ -325,7 +218,7 @@ class Book:
                 if n in live
             }
 
-        ext = set(self.ext)
+        ext = set()
         for v in (self.v, self.h):
             for lst in v.values():
                 ext.update(n for n, _ in lst)

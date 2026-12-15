@@ -1,5 +1,6 @@
 """Small geometric families, logic, proof marks and alternative symbols."""
 
+import strokes
 from ink import AXIS, Ink, repeat
 from marker import dab, merge, pen
 from operators import circle
@@ -51,10 +52,12 @@ def install(b):
     }.items():
         y = {"∠": 305, "∟": 317, "∡": 289, "∝": AXIS, "ϝ": 170}.get(ch, 348)
         put(ch, pen(path, 81 if ch not in "#$%@" else 72), y=y)
+        if ch in "Ϝϝ":
+            put("𝟊" if ch == "Ϝ" else "𝟋", pen(path, 120), y=y)
     put("°", circle(112, 114, 64), 342, 627)
     put("‰", b["%"].outline + circle(114, 120, 67).center(956, 155), 1150, 348)
     # Triangle and lozenge sizes retain the same angle and centre.
-    tri = pen("M-300 -246 C-163 -32 -90 132 1 270 C98 89 244 -149 301 -257 Q0 -236 -300 -246 Z", 72)
+    tri = pen(strokes.TRIANGLE, 72)
     for k, (white, black) in enumerate(zip(["△▽◁▷", "▵▿◃▹"], ["▲▼◀▶", "▴▾◂▸"])):
         for i, degs in enumerate([0, 180, 90, -90]):
             p = tri.rotate(degs)
@@ -65,9 +68,7 @@ def install(b):
     for ch, shape in [("■", b["□"].outline), ("▪", b["□"].outline.fit(412, 412))]:
         put(ch, solid(shape))
     put("▫", b["□"].outline.fit(424, 424))
-    p = pen(
-        "M0 413 C-72 259 -181 108 -292 -1 Q-163 -158 2 -417 Q121 -225 293 -4 Q164 162 0 413 Z", 78
-    )
+    p = pen(strokes.LOZENGE, 78)
     put("◊", p)
     put("⧫", solid(p))
     put("⋄", p.fit(483, 491))
@@ -174,7 +175,7 @@ def install(b):
     wave = mark("∼")
     put("∔", stack(dot, mark("+")), 781)
     put("∕", pen("M-194 -409 Q20 10 182 417", 80), 589)
-    put("∢", pen("M284 232 L-290 3 L280 -224 M111 284 Q276 12 118 -281", 73))
+    put("∢", pen(strokes.MEASURED_ARC, 73))
     put("∸", stack(dot, mark("−")), 781)
     put("∹", wipe(319) + repeat(dot, 2, dy=267).center(330, 0), 781)
     put(
@@ -197,7 +198,7 @@ def install(b):
     put("≌", stack(mark("∽"), eq, 57), 781)
     put("≍", stack(mark("⌣"), mark("⌢"), 100), 781)
     neg("≭", "≍")
-    bump = pen("M-279 0 L-123 4 C-91 146 86 135 118 1 L280 -3", 75)
+    bump = pen(strokes.BUMP, 75)
     put("≎", stack(bump, bump.rotate(180), 118), 781)
     put("≏", stack(bump, mark("−"), 118), 781)
     side("≒≓", eq + dot.move(-243, 275) + dot.move(242, -275), 781)
@@ -240,8 +241,8 @@ def install(b):
     put("⊾", pen("M-252 289 L-261 -266 L279 -268 M-253 90 Q68 72 102 -258", 78))
     put("⊿", pen("M-293 -268 L279 293 L281 -259 Z", 78))
     put("⋇", merge(mark("×"), wipe()) + dot.move(0, 216) + dot.move(0, -216), 781)
-    cross = pen("M-293 259 L296 -246 M-289 -251 L287 258", 77)
-    bar = pen("M-293 259 Q-284 -2 -289 -251", 77)
+    cross = pen(strokes.BOWTIE, 77)
+    bar = pen(strokes.BOWTIE_END, 77)
     side("⋉⋊", merge(cross, bar), 804)
     put("⋈", merge(cross, bar, bar.rotate(180)), 804)
     side("⋋⋌", pen("M-279 259 L267 -260 M-255 -249 L2 -2", 81), 781)
@@ -252,7 +253,7 @@ def install(b):
     put("⋔", merge(mark("∩"), pen("M-3 -261 L4 376", 74)), 770)
     put("⋕", merge(eq, eq.rotate(90)), 781)
     side("⋖⋗", mark("<") + dot.move(137), 781)
-    side("⋜⋝", stack(eq, mark("<").fit(h=455), 63), 781)
+    side("⋜⋝", stack(mark("−"), mark("<").fit(h=455), 63), 781)
     side("⋞⋟", stack(eq, mark("≺").fit(h=466), 63), 781)
     side("⋤⋥", stack(mark("⊏"), pen("M-275 1 L272 2 M-56 -114 L59 117", 68), 13), 781)
 

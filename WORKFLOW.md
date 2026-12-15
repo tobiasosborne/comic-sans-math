@@ -2,7 +2,7 @@
 
 ## Reference and scope
 
-The four cuts of Comic Sans MS served as visual and metric references during development. The outlines here are independently drawn with a flexible marker. The only input font is the bundled, open STIX Two Math, which contributes secondary alphabets and extended signs. No Windows installation is needed. See the [licence breakdown](README.md) before reusing the tools.
+The four cuts of Comic Sans MS served as visual and metric references during development. The outlines here are independently drawn with a flexible marker. Version 2 builds entirely from drawings in src. The repository retains STIX Two Math as a historical comparison font. No Windows installation is needed. See the [licence breakdown](README.md) before reusing the tools.
 
 ## Marker experiment
 
@@ -12,6 +12,14 @@ The four cuts of Comic Sans MS served as visual and metric references during dev
 4. The first proof used identical 45-unit sidebearings. The full alphabet was within 1% of the text reference yet the i was 68 units short and l was 78 short. Inspect words such as “minimum”, “giggling” and “velocity” alongside algebra. Fit letters by the open space along their height. Reference figures have a narrow one. The math set gives one a full tabular advance for matrices and decimal alignment.
 5. The double-struck set uses the difference of two widths of the same pen. Put a smaller counter inside the dot itself. Draw terminal variants separately where loops meet. Recheck counters after scaling to scripts.
 6. In fences.py the rounded bottom of the surd and its approach to the rule have independent widths. Set the last horizontal section to the mathematical rule thickness. For very tall material, slice a new master with straight portions through all possible overlap positions. Check the stroke widths on either side of the splice.
+
+## Calligraphic capitals
+
+Review [the capital sheet](proofs/Capitals.pdf) at text size and zoom in on A, G, I, J, L, Q, V and W. The default script in src/cursive.py follows the writing direction with continuous changes of stroke weight. The alternate in src/roundhand.py applies extra pressure on downward strokes and eases off through a turn. In both hands the direction of a path affects the shape. Reversing a centre line changes which strokes carry the weight.
+
+Check the regular and bold loops after the outline reaches the output grid. The counter test checks each capital for detached strokes and accidental pinholes. The shaping test exercises both selectors and ss01. The spacing test measures all 676 ordered pairs in each hand and weight.
+
+The shared paths in src/strokes.py define the centre lines of recurring marks such as arrowheads, triangles and relation signs. Pass a scale to the pen when the reduced mark should retain the same nib width.
 
 ## Lessons from proofing
 
@@ -44,14 +52,14 @@ Order the variants by measured size. Grow bowls, hooks and stems separately. Kee
 ## 5. Try to break it
 
 1. Reopen the compiled font. Check all distinct code points in the installed unicode-math table for nonempty outlines. Check glyphs and features by shaping. Validate the font with OpenType Sanitizer and run FontForge on every glyph.
-2. Run independent geometry checks. Sample left and right ink profiles, and test the distance between engraved cuts and neighbouring contours. This suite examines 24,694 letter pairs and the topology of 2,125 drawings. A threshold is specific to the pen and size.
+2. Run independent geometry checks. Sample left and right ink profiles, and test the distance between engraved cuts and neighbouring contours. This suite examines 27,398 letter pairs and the topology of 2,406 drawings. A threshold is specific to the pen and size.
 3. Compile Typst with an equation-specific show rule and fallback disabled. Setting the body font alone can leave a default math font in the PDF. Inspect pdffonts output. Compile the same TeX source with LuaLaTeX and XeLaTeX. Inspect logs and embedded fonts even when compilation succeeds.
 4. Parse the active DeclareMathSymbol commands in amssymb.sty, then typeset every one without loading the legacy fonts. Unicode coverage alone missed 34 names here. The companion package supplies aliases and access to private slots. Test it separately from the specimen.
-5. Keep proofs of the alphabet, the script ladder, real prose, large operators and at least one full construction. Review updated pages after each correction. Verify the glyph ledger, licence notices and version fields. Build the archive from a narrow list of directories and verify the archive by extracting it to a new path and rebuilding. Include the pinned open input and its notices. Keep comparison fonts and symlinks out of the archive.
+5. Keep proofs of the alphabet, the script ladder, real prose, large operators and at least one full construction. Review updated pages after each correction. Verify the glyph ledger, licence notices and version fields. Build the archive from a narrow list of directories and verify the archive by extracting it to a new path and rebuilding. Keep the licence notices and make sure the archive builds from scratch with the output font removed. Keep comparison fonts and symlinks out of the archive.
 
 ## Repeating this release
 
-Run make setup followed by make archive. Read src/build.py for precedence. src/marker.py constructs contours from centre lines. src/hands.py fits and encodes the alphabets. src/cursive.py supplies the looped forms. src/fraktur.py draws regular and bold Fraktur at three optical sizes. src/classroom.py adds the second face in infinity. src/fences.py and src/stretch.py build the construction ladders. The font and all standard proofs build without a Windows installation. To test reproducibility, save the shipped [checksums](SHA256SUMS) outside a fresh extraction. Run `make setup` and `make archive` there and compare the font, glyph ledger and microscope with the saved hashes. The build regenerates the manifest.
+Run make setup followed by make archive. Read src/build.py for drawing order. src/repertoire.py lists the public code points and glyph names. src/book.py follows the substitution and construction tables and reports any missing drawings before export. src/marker.py constructs contours from centre lines. src/hands.py fits and encodes the alphabets. src/cursive.py supplies the looped forms. src/fraktur.py draws regular and bold Fraktur at three optical sizes. src/classroom.py adds the second face in infinity. src/fences.py and src/stretch.py build the construction ladders. The font and all standard proofs build without a Windows installation. To test reproducibility, save the shipped [checksums](SHA256SUMS) outside a fresh extraction. Run `make setup` and `make archive` there and compare the font, glyph ledger and microscope with the saved hashes. The build regenerates the manifest.
 
 For a new experiment, keep a fixed specimen and freeze its engine versions. Compare two values at a time and verify changes in actual typeset output. Distinguish invalid outlines, missing symbols, bad engine selection and aesthetic problems. A change to the nib can cure one letter while silently closing the counter of another. Re-run the contour test for all three styles. Re-run the alias sheet through both TeX engines. Keep evidence of the final OTF hash. Check that the release zip has no source-font links or developer paths.
 

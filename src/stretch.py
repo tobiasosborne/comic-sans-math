@@ -1,5 +1,6 @@
 """Thumbtack dots, bendy vector hats, and annotated arrows."""
 
+import strokes
 from fences import crop, fence
 from ink import AXIS, RULE, Ink, rect, repeat
 from marker import dab, merge, pen
@@ -21,13 +22,13 @@ def arrow(left, right, width, double=False, flat=False):
         if end == "map":
             q = pen("M0 192 Q-8 12 0 -208", 83)
         if end == "head":
-            q = pen("M-289 237 C-211 173 -89 74 9 1 C-77 -48 -190 -129 -275 -216", 84)
+            q = pen(strokes.ARROWHEAD, 84)
             if double:
-                q = pen("M-329 279 Q-163 110 13 0 Q-177 -123 -316 -283", 85)
+                q = pen(strokes.DOUBLE_HEAD, 85)
         if end in ["top", "bottom"]:
-            q = pen("M-269 216 Q-181 130 0 1", 83).xf(d=1 if end == "top" else -1)
+            q = pen(strokes.BARB, 83).xf(d=1 if end == "top" else -1)
         if end == "hook":
-            q = pen("M-79 0 C73 15 -14 192 -146 180", 76)
+            q = pen(strokes.HOOK, 76)
         p = merge(p, q.move(a).xf(a=flip))
     return p.move(width * 0.5)
 

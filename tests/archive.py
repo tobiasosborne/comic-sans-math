@@ -13,7 +13,6 @@ from fontTools.ttLib import TTFont
 root = "Comic Sans Math/"
 out = Path("Comic-Sans-Math.zip")
 sp.run(["sha256sum", "-c", "SHA256SUMS"], check=True)
-sp.run(["sha256sum", "-c", "sources/SHA256SUMS"], check=True)
 files = [
     Path(p)
     for p in (
@@ -26,7 +25,6 @@ files = [
         "comicsans-ams.sty",
         "SHA256SUMS",
         "glyphs.tsv",
-        "sources/SHA256SUMS",
     )
 ]
 for directory, extensions in {
@@ -36,7 +34,6 @@ for directory, extensions in {
     "examples": ["tex", "typ"],
     "proofs": ["pdf", "txt", "html"],
     "licences": ["txt"],
-    "sources": ["otf", "ttf"],
     "fonts": ["otf"],
 }.items():
     for ext in extensions:
@@ -59,7 +56,6 @@ assert "GNU AFFERO GENERAL PUBLIC LICENSE" in Path("licences/AGPL-3.0.txt").read
 names = {p.as_posix() for p in files}
 assert len(names) == len(files)
 assert {p.as_posix() for p in files if p.suffix in (".otf", ".ttf")} == {
-    "sources/STIXTwoMath-Regular.otf",
     "fonts/ComicSansMath-Regular.otf",
 }
 for p in files:
@@ -69,8 +65,7 @@ for p in files:
             assert link.startswith("https://") or link in names, (p, link)
     if p.suffix in (".otf", ".ttf"):
         f = TTFont(p)
-        expected = "STIX Two Math" if p.parent.name == "sources" else "Comic Sans Math"
-        assert f["name"].getDebugName(1) == expected, p
+        assert f["name"].getDebugName(1) == "Comic Sans Math", p
     elif p.suffix == ".pdf":
         info = sp.check_output(["pdffonts", p], text=True).splitlines()[2:]
         assert all(

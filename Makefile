@@ -8,7 +8,6 @@ setup:
 	uv venv --allow-existing --python 3.11 .venv
 	uv pip install --python $(PYTHON) -r requirements.txt
 font:
-	sha256sum --check sources/SHA256SUMS
 	$(PYTHON) src/build.py
 proofs: font
 	bash tests/proofs.sh

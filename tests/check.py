@@ -13,6 +13,7 @@ from pathlib import Path
 import ots
 import uharfbuzz as hb
 from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont
 
 path = Path("fonts/ComicSansMath-Regular.otf")
@@ -54,8 +55,36 @@ record("OpenType Sanitizer passed and retained MATH.")
 ledger = list(csv.DictReader(open("glyphs.tsv", encoding="utf8"), delimiter="\t"))
 assert [row["glyph"] for row in ledger] == font.getGlyphOrder()
 origins = {row["glyph"]: row["source"] for row in ledger}
-for u in range(0x2200, 0x2300):
-    assert origins[c[u]].startswith("Marker /"), hex(u)
+assert all(src.startswith(("Marker /", "Comic Sans / AMS ")) for src in origins.values())
+assert len(c) == 4079 and set(range(0xE900, 0xE917)) <= c.keys()
+blank = {c[u] for u in (0x20, 0xA0, *range(0x2000, 0x200E), 0x202F, 0x205F, *range(0x2061, 0x2065))}
+assert {n for n in font.getGlyphOrder() if not has_ink(n)} == blank
+record("Every glyph has project provenance. Only spacing and invisible controls are blank.")
+for start, stop in ((0x2190, 0x2400), (0x2600, 0x2700), (0x27C0, 0x2800), (0x2900, 0x2B00)):
+    for u in range(start, stop):
+        assert origins[c[u]].startswith("Marker /"), hex(u)
+for legacy, canonical in (("〈", "〈"), ("〉", "〉")):
+    assert c[ord(legacy)] == c[ord(canonical)]
+record("Arrow, operator, technical and mathematical symbol blocks use marker drawings.")
+for u, n in c.items():
+    if u >= 0x2000 or not ud.category(chr(u)).startswith("L"):
+        continue
+    bounds = BoundsPen(None)
+    gs[n].draw(bounds)
+    assert bounds.bounds, hex(u)
+    assert bounds.bounds[3] <= font["OS/2"].usWinAscent, hex(u)
+    assert bounds.bounds[1] >= -font["OS/2"].usWinDescent, hex(u)
+record("Text letters below U+2000 fit the Windows ascent and descent.")
+for left, right in ("⨭⨮", "⨴⨵", "⨫⨬"):
+    assert gs[c[ord(left)]].width == gs[c[ord(right)]].width
+
+
+def outline(gid):
+    pen = RecordingPen()
+    gs[font.getGlyphName(gid)].draw(pen)
+    return pen.value
+
+
 fraktur = [u for u in c if "FRAKTUR" in ud.name(chr(u), "") or chr(u) in "ℭℌℑℜℨ"]
 assert len(fraktur) == 104
 assert all(origins[c[u]].startswith("Marker / Fraktur") for u in fraktur)
@@ -120,11 +149,23 @@ def glyph(string, **features):
     return info[0].codepoint
 
 
-for char in "02az𝑥𝑓𝑖ℎ𝜋𝛽𝐶𝑋𝐼𝐓𝐳𝑭𝒘ℭ𝔤𝕬𝖌":
+for first, second in ("≼⪯", "≽⪰", "⋚⪋", "⋛⪌", "⋜⪙", "⋝⪚"):
+    assert outline(glyph(first)) != outline(glyph(second)), (first, second)
+for char in "∅∩∪≨≩≲≳⊊⊋⊓⊔⊕⊗⊜⋚⋛⨼⨽⪝⪞⪬⪭⫋⫌":
+    alternate = glyph(char + "\ufe00")
+    assert has_ink(font.getGlyphName(alternate))
+    assert outline(glyph(char)) != outline(alternate), char
+record("Six related sign pairs and all 24 math variation sequences have distinct outlines.")
+for char in "♮♯˔˕02az𝑥𝑓𝑖ℎ𝜋𝛽𝐶𝑋𝐼𝐓𝐳𝑭𝒘ℭ𝔤𝕬𝖌":
     assert len(set(glyph(char, ssty=i) for i in range(3))) == 3, char
 for char in "ij𝑖𝑗𝔦𝔧𝖎𝖏":
     assert glyph(char) != glyph(char, dtls=1)
-assert glyph("𝒜\ufe00") != glyph("𝒜\ufe01") == glyph("𝒜", ss01=1)
+script_caps = "𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩"
+for char in script_caps:
+    assert glyph(char) == glyph(char + "\ufe00") != glyph(char + "\ufe01") == glyph(char, ss01=1), (
+        char
+    )
+    assert origins[font.getGlyphName(glyph(char, ss01=1))].startswith("Marker / roundhand")
 assert glyph("𝑖") != glyph("𝑖", ss04=1)
 assert glyph("0") != glyph("0", ss04=1) and glyph("∞") != glyph("∞", ss04=1)
 assert len({gs[font.getGlyphName(glyph("0", ss04=i))].width for i in (0, 1)}) == 1
@@ -133,6 +174,8 @@ record(
 )
 for pdf, expected in [
     ("Comic-Sans-Math", 6),
+    ("Capitals", 1),
+    ("Letters", 1),
     ("Shtuka", 7),
     ("LuaLaTeX", 2),
     ("XeLaTeX", 2),
@@ -145,7 +188,7 @@ for pdf, expected in [
     names = run("pdffonts", file).splitlines()[2:]
     assert any("ComicSansMath-Regular" in s for s in names)
     assert all("ComicSansMath-Regular" in s for s in names), names
-record("All seven specimen and example PDFs use only Comic Sans Math.")
+record("All nine specimen and example PDFs use only Comic Sans Math.")
 links = run("pdfinfo", "-url", "proofs/Shtuka.pdf")
 for source in ("gauntlet/DEFINITION.md", "gauntlet/G6.md", "arxiv.org/pdf/1906.07717"):
     assert source in links, source

@@ -30,7 +30,7 @@ def line(a, b):
     return a, (2 * a + b) / 3, (a + 2 * b) / 3, b
 
 
-def runs(d):
+def runs(d, scale=1):
     src = Ink()
     parse_path(d, src)
     group = []
@@ -58,7 +58,7 @@ def runs(d):
             yield segs, closed
 
     for op, pts in src.value:
-        pts = [complex(*p) for p in pts]
+        pts = [complex(*p) * scale for p in pts]
         if op == "moveTo":
             here = start = pts[0]
         elif op == "lineTo":
@@ -85,7 +85,7 @@ def runs(d):
     yield from subdivide(group, here == start)
 
 
-def outline(segs, loop, width, pressure):
+def outline(segs, loop, width, pressure, contrast=0, shade=0):
     L = [sum(abs(b - a) for a, b in zip(z, z[1:])) for z in segs]
     total = sum(L)
     phase = segs[0][0].real * 0.0017 + segs[0][0].imag * 0.0031
@@ -110,6 +110,16 @@ def outline(segs, loop, width, pressure):
                     + pressure * math.cos(q) * scale / total * math.tau
                 )
             )
+            if contrast:
+                # A flexible nib opens on the downstroke and relaxes on the
+                # return. Differentiate the width too so neither edge kinks.
+                r -= width * 0.5 * contrast * unit.imag
+                dr -= width * 0.5 * contrast * n.imag * w
+            if shade and unit.imag < 0:
+                # A pointed pen makes a fine hairline through the turn.
+                # Quadratic loading keeps the radius and slope continuous.
+                r += 0.5 * shade * unit.imag**2
+                dr += shade * unit.imag * n.imag * w
             return p + sign * r * n, v + sign * (dr * n + r * bend)
 
         def rec(l, r, p, v, q, w, depth=0):
@@ -181,8 +191,16 @@ def merge(*paths):
 
 
 @lru_cache(maxsize=4000)
-def pen(d, w=92, pressure=0.035):
-    return merge(*(outline(segs, loop, w, pressure) for segs, loop in runs(d)))
+def pen(d, w=92, pressure=0.035, *, scale=1, contrast=0, shade=0):
+    """Scale the centre line before applying the nib so small signs retain their weight."""
+    shape = merge(
+        *(outline(segs, loop, w, pressure, contrast, shade) for segs, loop in runs(d, scale))
+    )
+    if contrast or shade:
+        # At tight hairpin turns an offset can fold back on itself. Discard
+        # only pinholes far smaller than the narrowest intended loop.
+        return sum((c for c in shape.parts() if abs(c.area()) > 205), Ink())
+    return shape
 
 
 def hollow(p, cut):

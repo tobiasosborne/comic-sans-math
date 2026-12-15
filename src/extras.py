@@ -68,12 +68,6 @@ def install(b):
         alt = b.feats["ss01"].get(n)
         if alt:
             b.uvs.extend([(cp, 0xFE00, None), (cp, 0xFE01, alt)])
-            if b[n].outline.height > 530:
-                g = b[alt]
-                g.outline = g.outline.xf(a=1.023, d=1.045)
-                g.width *= 1.023
-                if g.accent is not None:
-                    g.accent *= 1.023
     zero = b["0"]
     alt = b.set(
         "zero.slashed",
@@ -92,7 +86,7 @@ def install(b):
         put(c, frame + b[src].outline.fit(429, 434).center(0, 0), 795)
     for c in "⇫⇬⇭⇮⇯⇳":
         put(c, white_arrow(c), 712)
-    put("⇰", b["⇨"].outline + rect(-39, -150, 8, 661), 1050)
+    put("⇰", white_arrow("⇨").rotate(-90) + rect(-301, -365, -239, 365), 1050)
     for i, c in enumerate("⇱⇲"):
         p = b["↖"].outline.center(0, 0).move(47, -47)
         p += rect(-379, 330, 43, 379).union(rect(-379, -42, -330, 379))
