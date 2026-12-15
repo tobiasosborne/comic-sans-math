@@ -10,6 +10,17 @@ The faces are optional. Switch on **stylistic set 4** for heart-shaped dots on *
 
 The same marker draws the variables, sums, integrals and stretchy brackets. Version 2 also brings that handwriting to the phonetic alphabet, chess pieces and musical signs. **Every glyph now comes from the project’s own drawings.**
 
+## Serious math, just happier
+
+You can do serious math with Comic Sans, just happier! [Homological Algebra](proofs/Homological-Algebra.pdf) is a 41-page graduate text set entirely in Comic Sans Math. Its three chapters run from the Snake Lemma to the Grothendieck spectral sequence, with exercises, a bibliography and an index. The italic of the theorems, the bold of the headings and every arrow in the diagrams come from the one font.
+
+| [![The yellow cover of Homological Algebra, with a spectral sequence and a unicorn press mark](proofs/Homological-Algebra-cover.png)](proofs/Homological-Algebra.pdf) | [![A page on double complexes, with stacked fractions, a direct sum and a diagram](proofs/Homological-Algebra-page.png)](proofs/Homological-Algebra.pdf) |
+| --- | --- |
+
+[Read the book](proofs/Homological-Algebra.pdf) · [Typst source](specimens/Homology.typ)
+
+The author, the series and the publisher are invented. The mathematics is real but unrefereed. A smiling infinity and a few heart-dotted letters are hidden inside.
+
 ## Use it
 
 The one file to install is [ComicSansMath-Regular.otf](fonts/ComicSansMath-Regular.otf). Alternatively, keep the folder structure of this kit. Compile the examples from the root of the extracted project.

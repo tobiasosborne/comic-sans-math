@@ -38,7 +38,16 @@ for directory, extensions in {
 }.items():
     for ext in extensions:
         files.extend(sorted(Path(directory).glob("*." + ext)))
-files.extend(Path("proofs") / n for n in ("Comic-Sans-Math.png", "Shtuka-1.png", "Shtuka-2.png"))
+files.extend(
+    Path("proofs") / n
+    for n in (
+        "Comic-Sans-Math.png",
+        "Shtuka-1.png",
+        "Shtuka-2.png",
+        "Homological-Algebra-cover.png",
+        "Homological-Algebra-page.png",
+    )
+)
 
 
 def ofl_terms(path):

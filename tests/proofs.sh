@@ -20,6 +20,9 @@ typeset_math specimens/Shtuka.typ proofs/Shtuka.pdf
 for page in 1 2; do
     pdftoppm -f "$page" -l "$page" -r 216 -singlefile -png proofs/Shtuka.pdf "proofs/Shtuka-$page"
 done
+typeset_math specimens/Homology.typ proofs/Homological-Algebra.pdf
+pdftoppm -f 1 -l 1 -r 160 -singlefile -png proofs/Homological-Algebra.pdf proofs/Homological-Algebra-cover
+pdftoppm -f 33 -l 33 -r 160 -singlefile -png proofs/Homological-Algebra.pdf proofs/Homological-Algebra-page
 typeset_math examples/start.typ proofs/Start-Typst.pdf
 typeset_math specimens/Loupe.typ work/Loupe.pdf
 pdftoppm -f 1 -l 1 -r 216 -singlefile -png work/Loupe.pdf proofs/Comic-Sans-Math
